@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do Produto {{ object.name }}</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">{{ object.title }}</h3>
+            <p class="card-text">Categoria: {{ object.category }}</p>
+            <p class="card-text">Marca: {{ object.brand }}</p>
+            <p class="card-text">Descrição: {{ object.description }}</p>
+            <p class="card-text">Preço de venda: R$ {{ object.selling_price }}</p>
+            <p class="card-text">Preço de custo: R$ {{ object.cost_price }}</p>
+            <p class="card-text">Número de série: {{ object.serie_number }}</p>
+            
+        </div>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn btn-secondary mt-3"> Voltar para lista de produtos</a>
+</div>
+
+{% endblock %}
