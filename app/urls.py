@@ -15,4 +15,5 @@ urlpatterns = [
     path('', include('inflows.urls')),
     path('', include('outflows.urls')),
     path('', include('products.urls')),
+    path('api/v1/', include('authentication.urls')),
 ]

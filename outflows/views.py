@@ -2,6 +2,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMix
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, DetailView
 from app.metrics import get_sale_metrics
+from rest_framework import generics
+from .serializers import OutflowsSerializer
 from . import models, forms
 
 
@@ -39,3 +41,13 @@ class OutflowDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView)
     model = models.Outflows
     template_name = 'outflow_detail.html'
     permission_required = 'outflows.view_outflows'
+
+
+class OutflowCreateListAPIView(generics.ListCreateAPIView):
+    queryset = models.Outflows.objects.all()
+    serializer_class = OutflowsSerializer
+
+
+class OutflowRetriveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = models.Outflows.objects.all()
+    serializer_class = OutflowsSerializer

@@ -1,7 +1,8 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from rest_framework import generics
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView
-from . import models, forms
+from . import models, forms, serializers
 
 
 class CategorieListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
@@ -48,3 +49,13 @@ class CategorieDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteVie
     template_name = 'categorie_delete.html'
     success_url = reverse_lazy('categorie_list')
     permission_required = 'categories.delete_category'
+
+
+class CategoryCreateListAPIView(generics.ListCreateAPIView):
+    queryset = models.Category.objects.all()
+    serializer_class = serializers.CategorySerializer
+
+
+class CategoryRetriveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = models.Category.objects.all()
+    serializer_class = serializers.CategorySerializer

@@ -1,3 +1,5 @@
+from rest_framework import generics
+from .serializers import SerializerInflow
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, DetailView
@@ -33,3 +35,13 @@ class InflowDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
     model = models.Inflows
     template_name = 'inflow_detail.html'
     permission_required = 'inflows.view_inflows'
+
+
+class InflowCreateListAPIView(generics.ListCreateAPIView):
+    queryset = models.Inflows.objects.all()
+    serializer_class = SerializerInflow
+
+
+class InflowRetriveAPIView(generics.RetrieveAPIView):
+    queryset = models.Inflows.objects.all()
+    serializer_class = SerializerInflow
